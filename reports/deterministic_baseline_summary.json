@@ -1,0 +1,12 @@
+{
+  "rule_version": "prototype-1.0",
+  "observations_processed": 10000,
+  "observations_flagged_for_review": 2253,
+  "observations_not_flagged": 7747,
+  "thresholds": {
+    "torque_high_nm": 50.0,
+    "tool_wear_high_min": 200.0
+  },
+  "raw_data_modified": false,
+  "interpretation": "Screening flags indicate a prototype rule trigger, not a confirmed or predicted machine failure."
+}

@@ -1,0 +1,23 @@
+{
+  "source_file": "C:\\Users\\ASUS\\Desktop\\durvesh_c5sir_task1\\data\\raw\\ai4i+2020+predictive+maintenance+dataset\\ai4i2020.csv",
+  "row_count": 10000,
+  "column_count": 14,
+  "missing_cells": 0,
+  "duplicate_rows": 0,
+  "status": "PASS_WITH_WARNINGS",
+  "issues": [
+    {
+      "severity": "WARNING",
+      "issue": "class_imbalance",
+      "details": "Failure class represents 3.39% of observations. Use stratified evaluation and report minority-class metrics.",
+      "count": 339
+    }
+  ],
+  "raw_data_modified": false,
+  "notes": [
+    "Validation does not modify the source CSV.",
+    "Basic domain checks are not manufacturer operating limits.",
+    "No timestamp or staleness check is possible without a timestamp.",
+    "Class imbalance is a modelling concern, not a corrupt-data error."
+  ]
+}
