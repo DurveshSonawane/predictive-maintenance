@@ -1,0 +1,42 @@
+{
+  "phase": "Phase 2 preprocessing",
+  "module": "src/preprocessing.py",
+  "target": "Machine failure",
+  "target_labels": [0, 1],
+  "categorical_features": [
+    "Type"
+  ],
+  "numeric_features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "excluded_columns": [
+    "UDI",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "transformations": {
+    "Type": {
+      "transformer": "OneHotEncoder",
+      "handle_unknown": "ignore"
+    },
+    "numeric_features": {
+      "transformer": "StandardScaler"
+    }
+  },
+  "composition": ["ColumnTransformer", "Pipeline"],
+  "pipeline_fit_state_on_creation": "unfitted",
+  "fit_scope_requirement": "training data only",
+  "row_dropping": false,
+  "outlier_removal": false,
+  "imputation": false,
+  "train_test_split_created": false,
+  "model_training_performed": false
+}

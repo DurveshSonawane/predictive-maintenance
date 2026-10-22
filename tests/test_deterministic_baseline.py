@@ -1,4 +1,5 @@
 import unittest
+import math
 
 from src.rules.deterministic_baseline import evaluate_observation
 
@@ -28,6 +29,29 @@ class TestDeterministicBaseline(unittest.TestCase):
         self.assertIn("SCR_TORQUE_HIGH", result["triggered_rules"])
         self.assertTrue(result["human_review_required"])
 
+    def test_torque_threshold_is_inclusive_at_boundary(self):
+        row = normal_observation()
+        row["Torque [Nm]"] = 49.99
+        self.assertNotIn("SCR_TORQUE_HIGH", evaluate_observation(row)["triggered_rules"])
+        row["Torque [Nm]"] = 50.0
+        self.assertIn("SCR_TORQUE_HIGH", evaluate_observation(row)["triggered_rules"])
+
+    def test_wear_threshold_is_inclusive_at_boundary(self):
+        row = normal_observation()
+        row["Tool wear [min]"] = 199.99
+        self.assertNotIn("SCR_TOOL_WEAR_HIGH", evaluate_observation(row)["triggered_rules"])
+        row["Tool wear [min]"] = 200.0
+        result = evaluate_observation(row)
+        self.assertIn("SCR_TOOL_WEAR_HIGH", result["triggered_rules"])
+        self.assertTrue(result["human_review_required"])
+
+    def test_nonpositive_temperature_requires_review(self):
+        row = normal_observation()
+        row["Air temperature [K]"] = 0.0
+        result = evaluate_observation(row)
+        self.assertIn("DQ_INVALID_NONPOSITIVE", result["triggered_rules"])
+        self.assertTrue(result["human_review_required"])
+
     def test_missing_measurement_requires_review(self):
         row = normal_observation()
         row["Air temperature [K]"] = None
@@ -47,6 +71,16 @@ class TestDeterministicBaseline(unittest.TestCase):
         result = evaluate_observation(row)
 
         self.assertIn("DQ_INVALID_NEGATIVE", result["triggered_rules"])
+        self.assertTrue(result["human_review_required"])
+
+    def test_nonfinite_threshold_measurement_requires_review_without_screening(self):
+        row = normal_observation()
+        row["Torque [Nm]"] = math.inf
+
+        result = evaluate_observation(row)
+
+        self.assertIn("DQ_INVALID_NONFINITE", result["triggered_rules"])
+        self.assertNotIn("SCR_TORQUE_HIGH", result["triggered_rules"])
         self.assertTrue(result["human_review_required"])
 
 

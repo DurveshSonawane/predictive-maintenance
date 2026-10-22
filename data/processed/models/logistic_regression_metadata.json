@@ -1,0 +1,64 @@
+{
+  "model_name": "AI4I balanced logistic regression",
+  "model_version": "1.0.0",
+  "target": "Machine failure",
+  "features": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "excluded_predictors": [
+    "UDI",
+    "Product ID",
+    "Machine failure",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "split": {
+    "strategy": "train_test_split",
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "train_rows": 8000,
+    "test_rows": 2000,
+    "train_class_counts": {
+      "0": 7729,
+      "1": 271
+    },
+    "test_class_counts": {
+      "0": 1932,
+      "1": 68
+    }
+  },
+  "preprocessing": {
+    "categorical": "OneHotEncoder(handle_unknown='ignore') on Type",
+    "numeric": "StandardScaler fitted within training pipeline",
+    "classifier": "LogisticRegression(class_weight='balanced', random_state=42, max_iter=2000)",
+    "decision_threshold": 0.5
+  },
+  "libraries": {
+    "python": "3.13.15",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "artifacts": {
+    "model": "data\\processed\\models\\logistic_regression.joblib",
+    "metadata": "data\\processed\\models\\logistic_regression_metadata.json"
+  },
+  "training_timestamp_utc": "2026-10-22T18:28:08.019760+00:00",
+  "intended_use": "Experimental offline decision-support baseline requiring human review.",
+  "limitations": [
+    "Dataset labels do not establish production reliability or future performance.",
+    "No actual timestamp is supplied; this random stratified split is not a temporal validation.",
+    "Balanced class weights alter the precision/recall trade-off and do not calibrate probabilities.",
+    "Not for autonomous maintenance decisions or certified failure prediction."
+  ],
+  "baseline": "DummyClassifier(strategy='most_frequent') fitted on the same training split"
+}

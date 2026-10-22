@@ -1,4 +1,4 @@
-﻿# Python
+# Python
 __pycache__/
 *.py[cod]
 *.pyd
@@ -27,3 +27,8 @@ data/raw/
 *.log
 .DS_Store
 Thumbs.db
+
+
+
+# Temporary test artifacts
+.test-tmp/

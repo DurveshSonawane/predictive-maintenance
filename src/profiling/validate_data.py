@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
@@ -152,7 +153,7 @@ def validate_dataset(csv_path: Path) -> dict:
     for column, is_valid in domain_checks.items():
         if column in df.columns:
             numeric = pd.to_numeric(df[column], errors="coerce")
-            invalid = numeric.isna() | ~is_valid(numeric)
+            invalid = numeric.isna() | ~np.isfinite(numeric) | ~is_valid(numeric)
             count = int(invalid.sum())
             if count:
                 issues.append(

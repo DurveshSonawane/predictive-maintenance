@@ -1,0 +1,704 @@
+{
+  "evaluation_type": "stratified_random_held_out_test",
+  "positive_label": "Machine failure = 1",
+  "rows": 2000,
+  "training_set_actual_class_distribution": {
+    "0": 7729,
+    "1": 271
+  },
+  "test_set_actual_class_distribution": {
+    "0": 1932,
+    "1": 68
+  },
+  "test_set_predicted_class_distribution": {
+    "dummy": {
+      "0": 2000
+    },
+    "logistic_regression": {
+      "0": 1605,
+      "1": 395
+    },
+    "deterministic_screening": {
+      "0": 1550,
+      "1": 450
+    }
+  },
+  "protocol": {
+    "split": "80/20 stratified train/test split, random_state=42",
+    "model_selection": "No model or decision threshold selection on held-out test set; default classifier threshold 0.5.",
+    "preprocessing": "Pipeline fitted on training rows only.",
+    "deterministic": "Existing prototype rules applied without fitting to the same held-out rows.",
+    "historical_rule_report": "Earlier report evaluates rules on all 10,000 labelled rows and is not an apples-to-apples comparison with this held-out test evaluation."
+  },
+  "models": {
+    "dummy_most_frequent": {
+      "observations": 2000,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "rows_actual_columns_predicted": [
+          [
+            1932,
+            0
+          ],
+          [
+            68,
+            0
+          ]
+        ],
+        "true_negative": 1932,
+        "false_positive": 0,
+        "false_negative": 68,
+        "true_positive": 0
+      },
+      "metrics": {
+        "accuracy": 0.966,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "macro_f1": 0.491353001017294,
+        "balanced_accuracy": 0.5
+      },
+      "per_class": {
+        "0": {
+          "precision": 0.966,
+          "recall": 1.0,
+          "f1": 0.982706002034588,
+          "support": 1932
+        },
+        "1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 68
+        }
+      },
+      "classification_report": {
+        "normal_0": {
+          "precision": 0.966,
+          "recall": 1.0,
+          "f1-score": 0.982706002034588,
+          "support": 1932.0
+        },
+        "failure_1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 68.0
+        },
+        "accuracy": 0.966,
+        "macro avg": {
+          "precision": 0.483,
+          "recall": 0.5,
+          "f1-score": 0.491353001017294,
+          "support": 2000.0
+        },
+        "weighted avg": {
+          "precision": 0.933156,
+          "recall": 0.966,
+          "f1-score": 0.949293997965412,
+          "support": 2000.0
+        }
+      },
+      "false_positive_count": 0,
+      "false_negative_count": 68,
+      "predicted_class_distribution": {
+        "0": 2000
+      },
+      "actual_class_distribution": {
+        "0": 1932,
+        "1": 68
+      },
+      "scores_available": true
+    },
+    "logistic_regression": {
+      "observations": 2000,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "rows_actual_columns_predicted": [
+          [
+            1593,
+            339
+          ],
+          [
+            12,
+            56
+          ]
+        ],
+        "true_negative": 1593,
+        "false_positive": 339,
+        "false_negative": 12,
+        "true_positive": 56
+      },
+      "metrics": {
+        "accuracy": 0.8245,
+        "precision": 0.14177215189873418,
+        "recall": 0.8235294117647058,
+        "f1": 0.24190064794816415,
+        "macro_f1": 0.5713320033633951,
+        "balanced_accuracy": 0.8240317866276945
+      },
+      "per_class": {
+        "0": {
+          "precision": 0.9925233644859813,
+          "recall": 0.8245341614906833,
+          "f1": 0.9007633587786259,
+          "support": 1932
+        },
+        "1": {
+          "precision": 0.14177215189873418,
+          "recall": 0.8235294117647058,
+          "f1": 0.24190064794816415,
+          "support": 68
+        }
+      },
+      "classification_report": {
+        "normal_0": {
+          "precision": 0.9925233644859813,
+          "recall": 0.8245341614906833,
+          "f1-score": 0.9007633587786259,
+          "support": 1932.0
+        },
+        "failure_1": {
+          "precision": 0.14177215189873418,
+          "recall": 0.8235294117647058,
+          "f1-score": 0.24190064794816415,
+          "support": 68.0
+        },
+        "accuracy": 0.8245,
+        "macro avg": {
+          "precision": 0.5671477581923577,
+          "recall": 0.8240317866276945,
+          "f1-score": 0.5713320033633951,
+          "support": 2000.0
+        },
+        "weighted avg": {
+          "precision": 0.9635978232580149,
+          "recall": 0.8245,
+          "f1-score": 0.8783620266103902,
+          "support": 2000.0
+        }
+      },
+      "false_positive_count": 339,
+      "false_negative_count": 12,
+      "predicted_class_distribution": {
+        "0": 1605,
+        "1": 395
+      },
+      "actual_class_distribution": {
+        "0": 1932,
+        "1": 68
+      },
+      "scores_available": true
+    },
+    "deterministic_screening": {
+      "observations": 2000,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "rows_actual_columns_predicted": [
+          [
+            1538,
+            394
+          ],
+          [
+            12,
+            56
+          ]
+        ],
+        "true_negative": 1538,
+        "false_positive": 394,
+        "false_negative": 12,
+        "true_positive": 56
+      },
+      "metrics": {
+        "accuracy": 0.797,
+        "precision": 0.12444444444444444,
+        "recall": 0.8235294117647058,
+        "f1": 0.21621621621621623,
+        "macro_f1": 0.5498082804228697,
+        "balanced_accuracy": 0.8097978321763488
+      },
+      "per_class": {
+        "0": {
+          "precision": 0.9922580645161291,
+          "recall": 0.7960662525879917,
+          "f1": 0.8834003446295232,
+          "support": 1932
+        },
+        "1": {
+          "precision": 0.12444444444444444,
+          "recall": 0.8235294117647058,
+          "f1": 0.21621621621621623,
+          "support": 68
+        }
+      },
+      "classification_report": {
+        "normal_0": {
+          "precision": 0.9922580645161291,
+          "recall": 0.7960662525879917,
+          "f1-score": 0.8834003446295232,
+          "support": 1932.0
+        },
+        "failure_1": {
+          "precision": 0.12444444444444444,
+          "recall": 0.8235294117647058,
+          "f1-score": 0.21621621621621623,
+          "support": 68.0
+        },
+        "accuracy": 0.797,
+        "macro avg": {
+          "precision": 0.5583512544802868,
+          "recall": 0.8097978321763488,
+          "f1-score": 0.5498082804228697,
+          "support": 2000.0
+        },
+        "weighted avg": {
+          "precision": 0.9627524014336918,
+          "recall": 0.797,
+          "f1-score": 0.8607160842634708,
+          "support": 2000.0
+        }
+      },
+      "false_positive_count": 394,
+      "false_negative_count": 12,
+      "predicted_class_distribution": {
+        "0": 1550,
+        "1": 450
+      },
+      "actual_class_distribution": {
+        "0": 1932,
+        "1": 68
+      },
+      "scores_available": false
+    }
+  },
+  "error_inspection": {
+    "dummy_most_frequent": {
+      "false_positive": {
+        "available": 0,
+        "examples": []
+      },
+      "false_negative": {
+        "available": 68,
+        "examples": [
+          {
+            "UDI": 4852,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": 0.0,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 303.7,
+              "Process temperature [K]": 312.1,
+              "Rotational speed [rpm]": 1363.0,
+              "Torque [Nm]": 51.8,
+              "Tool wear [min]": 90.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 1392,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": 0.0,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 298.9,
+              "Process temperature [K]": 310.2,
+              "Rotational speed [rpm]": 2737.0,
+              "Torque [Nm]": 8.8,
+              "Tool wear [min]": 142.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 4496,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": 0.0,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 302.6,
+              "Process temperature [K]": 310.4,
+              "Rotational speed [rpm]": 1359.0,
+              "Torque [Nm]": 57.2,
+              "Tool wear [min]": 67.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 8583,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": 0.0,
+            "features": {
+              "Type": "M",
+              "Air temperature [K]": 297.5,
+              "Process temperature [K]": 308.1,
+              "Rotational speed [rpm]": 1334.0,
+              "Torque [Nm]": 72.0,
+              "Tool wear [min]": 151.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 9665,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": 0.0,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 299.1,
+              "Process temperature [K]": 310.2,
+              "Rotational speed [rpm]": 1317.0,
+              "Torque [Nm]": 54.8,
+              "Tool wear [min]": 231.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          }
+        ]
+      }
+    },
+    "logistic_regression": {
+      "false_positive": {
+        "available": 339,
+        "examples": [
+          {
+            "UDI": 2998,
+            "actual_label": 0,
+            "predicted_label": 1,
+            "predicted_probability_failure": 0.971350243274331,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 300.5,
+              "Process temperature [K]": 309.8,
+              "Rotational speed [rpm]": 1345.0,
+              "Torque [Nm]": 62.7,
+              "Tool wear [min]": 153.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 4872,
+            "actual_label": 0,
+            "predicted_label": 1,
+            "predicted_probability_failure": 0.5379080998601331,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 303.7,
+              "Process temperature [K]": 312.4,
+              "Rotational speed [rpm]": 1513.0,
+              "Torque [Nm]": 40.1,
+              "Tool wear [min]": 135.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 3859,
+            "actual_label": 0,
+            "predicted_label": 1,
+            "predicted_probability_failure": 0.6801962751360725,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 302.5,
+              "Process temperature [K]": 311.4,
+              "Rotational speed [rpm]": 1559.0,
+              "Torque [Nm]": 37.6,
+              "Tool wear [min]": 209.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 6464,
+            "actual_label": 0,
+            "predicted_label": 1,
+            "predicted_probability_failure": 0.8547877615367415,
+            "features": {
+              "Type": "H",
+              "Air temperature [K]": 300.5,
+              "Process temperature [K]": 310.0,
+              "Rotational speed [rpm]": 1358.0,
+              "Torque [Nm]": 60.4,
+              "Tool wear [min]": 102.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 3265,
+            "actual_label": 0,
+            "predicted_label": 1,
+            "predicted_probability_failure": 0.6413304209609545,
+            "features": {
+              "Type": "H",
+              "Air temperature [K]": 301.3,
+              "Process temperature [K]": 310.1,
+              "Rotational speed [rpm]": 1455.0,
+              "Torque [Nm]": 44.1,
+              "Tool wear [min]": 188.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          }
+        ]
+      },
+      "false_negative": {
+        "available": 12,
+        "examples": [
+          {
+            "UDI": 9175,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": 0.20173794267267017,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 297.8,
+              "Process temperature [K]": 308.9,
+              "Rotational speed [rpm]": 1871.0,
+              "Torque [Nm]": 25.6,
+              "Tool wear [min]": 200.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 3807,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": 0.14696337796383946,
+            "features": {
+              "Type": "M",
+              "Air temperature [K]": 302.3,
+              "Process temperature [K]": 310.9,
+              "Rotational speed [rpm]": 1360.0,
+              "Torque [Nm]": 44.0,
+              "Tool wear [min]": 67.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 2672,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": 0.31134341094101103,
+            "features": {
+              "Type": "M",
+              "Air temperature [K]": 299.7,
+              "Process temperature [K]": 309.3,
+              "Rotational speed [rpm]": 1399.0,
+              "Torque [Nm]": 41.9,
+              "Tool wear [min]": 221.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 4601,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": 0.4833820204121925,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 303.0,
+              "Process temperature [K]": 311.0,
+              "Rotational speed [rpm]": 1359.0,
+              "Torque [Nm]": 44.2,
+              "Tool wear [min]": 115.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 4756,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": 0.4835784351692158,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 303.4,
+              "Process temperature [K]": 311.7,
+              "Rotational speed [rpm]": 1295.0,
+              "Torque [Nm]": 51.3,
+              "Tool wear [min]": 51.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          }
+        ]
+      }
+    },
+    "deterministic_screening": {
+      "false_positive": {
+        "available": 394,
+        "examples": [
+          {
+            "UDI": 2998,
+            "actual_label": 0,
+            "predicted_label": 1,
+            "predicted_probability_failure": null,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 300.5,
+              "Process temperature [K]": 309.8,
+              "Rotational speed [rpm]": 1345.0,
+              "Torque [Nm]": 62.7,
+              "Tool wear [min]": 153.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 3859,
+            "actual_label": 0,
+            "predicted_label": 1,
+            "predicted_probability_failure": null,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 302.5,
+              "Process temperature [K]": 311.4,
+              "Rotational speed [rpm]": 1559.0,
+              "Torque [Nm]": 37.6,
+              "Tool wear [min]": 209.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 6464,
+            "actual_label": 0,
+            "predicted_label": 1,
+            "predicted_probability_failure": null,
+            "features": {
+              "Type": "H",
+              "Air temperature [K]": 300.5,
+              "Process temperature [K]": 310.0,
+              "Rotational speed [rpm]": 1358.0,
+              "Torque [Nm]": 60.4,
+              "Tool wear [min]": 102.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 7718,
+            "actual_label": 0,
+            "predicted_label": 1,
+            "predicted_probability_failure": null,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 300.5,
+              "Process temperature [K]": 311.6,
+              "Rotational speed [rpm]": 1365.0,
+              "Torque [Nm]": 53.0,
+              "Tool wear [min]": 85.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 1740,
+            "actual_label": 0,
+            "predicted_label": 1,
+            "predicted_probability_failure": null,
+            "features": {
+              "Type": "H",
+              "Air temperature [K]": 298.5,
+              "Process temperature [K]": 307.9,
+              "Rotational speed [rpm]": 1260.0,
+              "Torque [Nm]": 54.2,
+              "Tool wear [min]": 141.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          }
+        ]
+      },
+      "false_negative": {
+        "available": 12,
+        "examples": [
+          {
+            "UDI": 1392,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": null,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 298.9,
+              "Process temperature [K]": 310.2,
+              "Rotational speed [rpm]": 2737.0,
+              "Torque [Nm]": 8.8,
+              "Tool wear [min]": 142.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 3807,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": null,
+            "features": {
+              "Type": "M",
+              "Air temperature [K]": 302.3,
+              "Process temperature [K]": 310.9,
+              "Rotational speed [rpm]": 1360.0,
+              "Torque [Nm]": 44.0,
+              "Tool wear [min]": 67.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 381,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": null,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 297.5,
+              "Process temperature [K]": 308.3,
+              "Rotational speed [rpm]": 2564.0,
+              "Torque [Nm]": 12.8,
+              "Tool wear [min]": 127.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 7998,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": null,
+            "features": {
+              "Type": "M",
+              "Air temperature [K]": 301.0,
+              "Process temperature [K]": 312.2,
+              "Rotational speed [rpm]": 2710.0,
+              "Torque [Nm]": 9.7,
+              "Tool wear [min]": 143.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          },
+          {
+            "UDI": 7012,
+            "actual_label": 1,
+            "predicted_label": 0,
+            "predicted_probability_failure": null,
+            "features": {
+              "Type": "L",
+              "Air temperature [K]": 300.5,
+              "Process temperature [K]": 310.5,
+              "Rotational speed [rpm]": 2633.0,
+              "Torque [Nm]": 12.2,
+              "Tool wear [min]": 17.0
+            },
+            "inspection_note": "Selected for manual review because the predicted label differs from the supplied dataset label; this record does not establish a causal explanation."
+          }
+        ]
+      }
+    }
+  },
+  "evaluation_timestamp_utc": "2026-10-22T18:28:14.858219+00:00",
+  "limitations": [
+    "The AI4I data is a public labelled benchmark; these results do not establish production reliability or future generalization.",
+    "No actual timestamp is available, so temporal drift and future-time performance are not evaluated.",
+    "The stratified random split may place related operating observations on both sides of the split.",
+    "Class weighting changes the precision/recall trade-off; predicted probabilities should not be treated as calibrated risk.",
+    "The deterministic 50 Nm torque and 200 minute wear thresholds are provisional screening assumptions.",
+    "Every output requires human review; no autonomous maintenance or certified failure decisions are supported."
+  ]
+}

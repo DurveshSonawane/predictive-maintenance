@@ -6,6 +6,7 @@ manufacturer limits or validated machine-failure thresholds.
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 import pandas as pd
@@ -45,6 +46,11 @@ def evaluate_observation(row: dict) -> dict:
             review_reasons.append(f"Missing or malformed measurement: {column}")
             continue
 
+        if not math.isfinite(numeric_value):
+            triggered_rules.append("DQ_INVALID_NONFINITE")
+            review_reasons.append(f"Non-finite measurement: {column}")
+            continue
+
         if (
             column
             in [
@@ -64,7 +70,7 @@ def evaluate_observation(row: dict) -> dict:
     # Only apply threshold rules when the corresponding value is valid.
     try:
         torque = float(row.get("Torque [Nm]"))
-        if pd.notna(torque) and torque >= PROTOTYPE_THRESHOLDS["torque_high_nm"]:
+        if math.isfinite(torque) and torque >= PROTOTYPE_THRESHOLDS["torque_high_nm"]:
             triggered_rules.append("SCR_TORQUE_HIGH")
             review_reasons.append("Torque reached the prototype screening threshold.")
     except (TypeError, ValueError):
@@ -72,7 +78,7 @@ def evaluate_observation(row: dict) -> dict:
 
     try:
         wear = float(row.get("Tool wear [min]"))
-        if pd.notna(wear) and wear >= PROTOTYPE_THRESHOLDS["tool_wear_high_min"]:
+        if math.isfinite(wear) and wear >= PROTOTYPE_THRESHOLDS["tool_wear_high_min"]:
             triggered_rules.append("SCR_TOOL_WEAR_HIGH")
             review_reasons.append(
                 "Tool wear reached the prototype screening threshold."

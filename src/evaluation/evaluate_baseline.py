@@ -1,6 +1,7 @@
 """Evaluate deterministic screening flags against dataset labels."""
 
 import json
+from numbers import Integral
 from pathlib import Path
 
 import pandas as pd
@@ -19,6 +20,38 @@ REPORT_PATH = Path("reports/deterministic_evaluation.json")
 MARKDOWN_PATH = Path("reports/deterministic_evaluation.md")
 
 
+def validated_labels(data: pd.DataFrame, predictions: pd.DataFrame):
+    """Validate target values and prediction traceability before scoring."""
+    if len(data) != len(predictions):
+        raise ValueError("Dataset and prediction row counts differ; evaluation stopped.")
+    if "Machine failure" not in data.columns:
+        raise ValueError("Machine failure target column is missing.")
+    if "UDI" not in data.columns or "source_udi" not in predictions.columns:
+        raise ValueError("UDI traceability is required to align deterministic predictions.")
+    if (
+        predictions["source_udi"].isna().any()
+        or predictions["source_udi"].tolist() != data["UDI"].tolist()
+    ):
+        raise ValueError("Prediction UDI values or order do not match the dataset; evaluation stopped.")
+    if "screening_flag" not in predictions.columns:
+        raise ValueError("screening_flag is missing from baseline results.")
+    flags = predictions["screening_flag"].tolist()
+    if any(
+        not isinstance(value, (bool, Integral)) or int(value) not in (0, 1)
+        for value in flags
+    ):
+        raise ValueError("screening_flag must contain only boolean or binary 0/1 values.")
+    if (
+        data["Machine failure"].isna().any()
+        or not data["Machine failure"].isin([0, 1]).all()
+    ):
+        raise ValueError("Machine failure must contain only nonmissing binary labels 0 or 1.")
+    return (
+        data["Machine failure"].astype(int),
+        pd.Series(flags, index=data.index).astype(int),
+    )
+
+
 def main():
     if not DATA_PATH.is_file():
         raise FileNotFoundError(f"Dataset not found: {DATA_PATH}")
@@ -31,22 +64,7 @@ def main():
     df = pd.read_csv(DATA_PATH)
     predictions_df = pd.read_json(PREDICTIONS_PATH, lines=True)
 
-    if len(df) != len(predictions_df):
-        raise ValueError(
-            "Dataset and prediction row counts differ; evaluation stopped."
-        )
-
-    if "Machine failure" not in df.columns:
-        raise ValueError("Machine failure target column is missing.")
-
-    if "screening_flag" not in predictions_df.columns:
-        raise ValueError("screening_flag is missing from baseline results.")
-
-    y_true = df["Machine failure"].astype(int)
-    y_pred = predictions_df["screening_flag"].astype(int)
-
-    if not set(y_true.unique()).issubset({0, 1}):
-        raise ValueError("Machine failure contains labels outside 0 and 1.")
+    y_true, y_pred = validated_labels(df, predictions_df)
 
     tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
 
