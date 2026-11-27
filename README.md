@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 
-**Portfolio highlights:** 10,000 observations, imbalanced failure classification, reproducible preprocessing, baseline comparison, tests and a model card. The documented held-out logistic regression failure recall is 82.35%, with precision 14.18%; this is an educational benchmark, not a production system.
+**Portfolio highlights:** 10,000 observations, imbalanced failure classification, reproducible preprocessing, baseline comparison, tests and a model card. On 2,000 held-out observations, logistic regression reached **82.35% failure recall** and **14.18% failure precision**. It detected 56 of 68 failures and flagged 339 normal observations, so most alerts would require review.
 
 [Model card](MODEL_CARD.md) · [Test report](TEST_REPORT.md) · [Evaluation reports](reports/)
 
@@ -10,9 +10,28 @@
 ## Objective
 
 This project profiles the AI4I 2020 predictive-maintenance benchmark and compares a transparent deterministic screening rule with a majority-class dummy and a balanced logistic-regression baseline. It is an offline, educational evaluation and is not a production failure-prediction system.
-## How to Run
-backend :- .\.venv\Scripts\python.exe -m uvicorn src.api.app:app --reload
-frontend :- npm run dev
+![Local predictive maintenance dashboard with sensor inputs and model status](assets/dashboard.jpg)
+
+## Run the dashboard locally
+
+Install Python 3.13 and Node.js. Run the backend from the repository root in PowerShell:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal, from the repository root:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open [the dashboard](http://localhost:3000). The [API health endpoint](http://127.0.0.1:8000/health) reports whether the bundled model loaded. The saved model's dependency versions are listed in its [metadata](data/processed/models/logistic_regression_metadata.json).
+
 ## Dataset
 
 The project uses the public AI4I 2020 Predictive Maintenance dataset, supplied at `data/raw/ai4i+2020+predictive+maintenance+dataset/ai4i2020.csv`. The file contains 10,000 rows and 14 columns. The target is `Machine failure`: 9,661 normal observations (class 0) and 339 failures (class 1), a 3.39% positive rate. The raw CSV must remain unchanged; all profiling, validation, training, and evaluation read it without modifying it.
