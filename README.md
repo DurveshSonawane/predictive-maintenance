@@ -1,5 +1,11 @@
+# Predictive Maintenance | Applied Machine Learning
 
-# C5SIR Task 1: Predictive Maintenance Baselines
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+
+**Portfolio highlights:** 10,000 observations, imbalanced failure classification, reproducible preprocessing, baseline comparison, tests and a model card. The documented held-out logistic regression failure recall is 82.35%, with precision 14.18%; this is an educational benchmark, not a production system.
+
+[Model card](MODEL_CARD.md) · [Test report](TEST_REPORT.md) · [Evaluation reports](reports/)
+
 
 ## Objective
 
